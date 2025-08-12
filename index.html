@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow Pro - إدارة المهام المتطورة</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Locomotive Scroll -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.css">
+    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary-dark': '#0F0F23',
+                        'primary-light': '#FFFFFF',
+                        'secondary': '#6366F1',
+                        'accent': '#F59E0B',
+                        'success': '#10B981',
+                        'warning': '#F59E0B',
+                        'danger': '#EF4444',
+                        'gray-custom': '#6B7280',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-inter bg-primary-dark text-primary-light overflow-x-hidden" data-scroll-container>
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-primary-dark/80 backdrop-blur-md border-b border-gray-800">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4 rtl:space-x-reverse">
+                    <div class="w-10 h-10 bg-gradient-to-r from-secondary to-accent rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">T</span>
+                    </div>
+                    <h1 class="text-xl font-bold">TaskFlow Pro</h1>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-6 rtl:space-x-reverse">
+                    <a href="#home" class="hover:text-secondary transition-colors">الرئيسية</a>
+                    <a href="#features" class="hover:text-secondary transition-colors">المميزات</a>
+                    <a href="#dashboard" class="hover:text-secondary transition-colors">لوحة التحكم</a>
+                    <button class="bg-gradient-to-r from-secondary to-accent px-6 py-2 rounded-lg hover:opacity-90 transition-opacity">
+                        ابدأ الآن
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2" id="mobile-menu-btn">
+                    <div class="w-6 h-6 flex flex-col justify-center items-center">
+                        <span class="w-full h-0.5 bg-white mb-1 transition-all"></span>
+                        <span class="w-full h-0.5 bg-white mb-1 transition-all"></span>
+                        <span class="w-full h-0.5 bg-white transition-all"></span>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden" data-scroll-section>
+        <!-- Three.js Background -->
+        <div id="three-background" class="absolute inset-0 z-0"></div>
+        
+        <!-- Hero Content -->
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Text Content -->
+                <div class="text-center lg:text-right" data-scroll data-scroll-speed="2">
+                    <h1 class="text-5xl lg:text-7xl font-bold mb-6 leading-tight">
+                        <span class="bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">
+                            TaskFlow Pro
+                        </span>
+                    </h1>
+                    <p class="text-xl lg:text-2xl text-gray-300 mb-8 leading-relaxed">
+                        أدر مهامك بكفاءة مع تجربة بصرية مذهلة وتقنيات متطورة
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <button class="bg-gradient-to-r from-secondary to-accent px-8 py-4 rounded-lg text-lg font-semibold hover:scale-105 transition-transform">
+                            ابدأ الآن
+                        </button>
+                        <button class="border border-gray-600 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-gray-800 transition-colors">
+                            شاهد العرض التوضيحي
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Hero Visual -->
+                <div class="relative" data-scroll data-scroll-speed="1">
+                    <div class="bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700">
+                        <!-- Quick Add Task -->
+                        <div class="mb-6">
+                            <h3 class="text-lg font-semibold mb-4">إضافة مهمة جديدة</h3>
+                            <div class="space-y-3">
+                                <input type="text" placeholder="عنوان المهمة" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 focus:border-secondary outline-none transition-colors">
+                                <textarea placeholder="وصف المهمة" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 h-20 resize-none focus:border-secondary outline-none transition-colors"></textarea>
+                                <button class="w-full bg-gradient-to-r from-secondary to-accent py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity">
+                                    إضافة المهمة
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Sample Tasks -->
+                        <div>
+                            <h3 class="text-lg font-semibold mb-4">المهام الحالية</h3>
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between bg-gray-800/50 rounded-lg p-3 border border-gray-600">
+                                    <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                                        <div class="w-4 h-4 rounded-full bg-success"></div>
+                                        <span>تصميم الواجهة الرئيسية</span>
+                                    </div>
+                                    <span class="text-sm text-gray-400">مكتملة</span>
+                                </div>
+                                <div class="flex items-center justify-between bg-gray-800/50 rounded-lg p-3 border border-gray-600">
+                                    <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                                        <div class="w-4 h-4 rounded-full bg-warning"></div>
+                                        <span>تطوير النظام الخلفي</span>
+                                    </div>
+                                    <span class="text-sm text-gray-400">قيد التنفيذ</span>
+                                </div>
+                                <div class="flex items-center justify-between bg-gray-800/50 rounded-lg p-3 border border-gray-600">
+                                    <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                                        <div class="w-4 h-4 rounded-full bg-gray-500"></div>
+                                        <span>اختبار التطبيق</span>
+                                    </div>
+                                    <span class="text-sm text-gray-400">معلقة</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Floating Elements -->
+        <div class="absolute top-20 left-10 w-20 h-20 bg-gradient-to-r from-secondary to-accent rounded-full opacity-20 animate-pulse"></div>
+        <div class="absolute bottom-20 right-10 w-16 h-16 bg-gradient-to-r from-accent to-secondary rounded-full opacity-20 animate-pulse"></div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 relative" data-scroll-section>
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-scroll data-scroll-speed="1">
+                <h2 class="text-4xl lg:text-5xl font-bold mb-6">
+                    <span class="bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">
+                        مميزات متطورة
+                    </span>
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    اكتشف مجموعة من المميزات المتطورة التي تجعل إدارة مهامك أكثر سهولة وفعالية
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700 hover:border-secondary transition-colors" data-scroll data-scroll-speed="0.5">
+                    <div class="w-16 h-16 bg-gradient-to-r from-secondary to-accent rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">إدارة ذكية للمهام</h3>
+                    <p class="text-gray-300">نظام متطور لتنظيم وتتبع المهام مع إمكانيات الفلترة والترتيب المتقدمة</p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700 hover:border-secondary transition-colors" data-scroll data-scroll-speed="0.7">
+                    <div class="w-16 h-16 bg-gradient-to-r from-secondary to-accent rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4V2a1 1 0 011-1h8a1 1 0 011 1v2m-9 0h10m-10 0a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V6a2 2 0 00-2-2"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">تجربة بصرية مذهلة</h3>
+                    <p class="text-gray-300">واجهة مستخدم حديثة مع تأثيرات ثلاثية الأبعاد ورسوم متحركة سلسة</p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700 hover:border-secondary transition-colors" data-scroll data-scroll-speed="0.9">
+                    <div class="w-16 h-16 bg-gradient-to-r from-secondary to-accent rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 00-2 2h2a2 2 0 002-2V5a2 2 0 00-2-2H9a2 2 0 00-2 2v14a2 2 0 002 2h2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">إحصائيات متقدمة</h3>
+                    <p class="text-gray-300">تتبع تقدمك مع رسوم بيانية تفاعلية وتقارير مفصلة عن الإنتاجية</p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700 hover:border-secondary transition-colors" data-scroll data-scroll-speed="0.5">
+                    <div class="w-16 h-16 bg-gradient-to-r from-secondary to-accent rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">متوافق مع جميع الأجهزة</h3>
+                    <p class="text-gray-300">تصميم متجاوب يعمل بسلاسة على الهواتف والأجهزة اللوحية وأجهزة الكمبيوتر</p>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700 hover:border-secondary transition-colors" data-scroll data-scroll-speed="0.7">
+                    <div class="w-16 h-16 bg-gradient-to-r from-secondary to-accent rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">أداء فائق السرعة</h3>
+                    <p class="text-gray-300">تحميل سريع وأداء محسّن مع تقنيات الويب الحديثة</p>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700 hover:border-secondary transition-colors" data-scroll data-scroll-speed="0.9">
+                    <div class="w-16 h-16 bg-gradient-to-r from-secondary to-accent rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">أمان وخصوصية</h3>
+                    <p class="text-gray-300">حماية بياناتك مع تشفير متقدم وتخزين آمن محليًا</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="py-20 relative" data-scroll-section>
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-scroll data-scroll-speed="1">
+                <h2 class="text-4xl lg:text-5xl font-bold mb-6">
+                    <span class="bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">
+                        لوحة التحكم
+                    </span>
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    إدارة شاملة لجميع مهامك في مكان واحد مع واجهة سهلة الاستخدام
+                </p>
+            </div>
+            
+            <!-- Task Manager Interface -->
+            <div class="max-w-6xl mx-auto">
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <!-- Add Task Panel -->
+                    <div class="lg:col-span-1">
+                        <div class="bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-6 border border-gray-700" data-scroll data-scroll-speed="0.5">
+                            <h3 class="text-xl font-semibold mb-6">إضافة مهمة جديدة</h3>
+                            <form id="task-form" class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">عنوان المهمة</label>
+                                    <input type="text" id="task-title" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 focus:border-secondary outline-none transition-colors" placeholder="أدخل عنوان المهمة">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">الوصف</label>
+                                    <textarea id="task-description" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 h-24 resize-none focus:border-secondary outline-none transition-colors" placeholder="أدخل وصف المهمة"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">الأولوية</label>
+                                    <select id="task-priority" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 focus:border-secondary outline-none transition-colors">
+                                        <option value="low">منخفضة</option>
+                                        <option value="medium" selected>متوسطة</option>
+                                        <option value="high">عالية</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="w-full bg-gradient-to-r from-secondary to-accent py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity">
+                                    إضافة المهمة
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <!-- Tasks List -->
+                    <div class="lg:col-span-2">
+                        <div class="bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-6 border border-gray-700" data-scroll data-scroll-speed="0.7">
+                            <div class="flex items-center justify-between mb-6">
+                                <h3 class="text-xl font-semibold">قائمة المهام</h3>
+                                <div class="flex items-center space-x-4 rtl:space-x-reverse">
+                                    <select id="filter-priority" class="bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-sm focus:border-secondary outline-none transition-colors">
+                                        <option value="all">جميع الأولويات</option>
+                                        <option value="high">عالية</option>
+                                        <option value="medium">متوسطة</option>
+                                        <option value="low">منخفضة</option>
+                                    </select>
+                                    <select id="filter-status" class="bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-sm focus:border-secondary outline-none transition-colors">
+                                        <option value="all">جميع الحالات</option>
+                                        <option value="pending">معلقة</option>
+                                        <option value="completed">مكتملة</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <!-- Tasks Container -->
+                            <div id="tasks-container" class="space-y-4">
+                                <!-- Sample Tasks -->
+                                <div class="task-item bg-gray-800/50 rounded-lg p-4 border border-gray-600 hover:border-secondary transition-colors" data-priority="high" data-status="pending">
+                                    <div class="flex items-start justify-between">
+                                        <div class="flex items-start space-x-3 rtl:space-x-reverse flex-1">
+                                            <input type="checkbox" class="mt-1 w-4 h-4 text-secondary bg-gray-700 border-gray-600 rounded focus:ring-secondary">
+                                            <div class="flex-1">
+                                                <h4 class="font-semibold mb-1">تطوير واجهة المستخدم الرئيسية</h4>
+                                                <p class="text-gray-400 text-sm mb-2">إنشاء تصميم متجاوب وحديث للواجهة الرئيسية للتطبيق</p>
+                                                <div class="flex items-center space-x-2 rtl:space-x-reverse">
+                                                    <span class="px-2 py-1 bg-danger/20 text-danger text-xs rounded-full">عالية</span>
+                                                    <span class="px-2 py-1 bg-warning/20 text-warning text-xs rounded-full">معلقة</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <button class="text-gray-400 hover:text-danger transition-colors">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="task-item bg-gray-800/50 rounded-lg p-4 border border-gray-600 hover:border-secondary transition-colors" data-priority="medium" data-status="pending">
+                                    <div class="flex items-start justify-between">
+                                        <div class="flex items-start space-x-3 rtl:space-x-reverse flex-1">
+                                            <input type="checkbox" class="mt-1 w-4 h-4 text-secondary bg-gray-700 border-gray-600 rounded focus:ring-secondary">
+                                            <div class="flex-1">
+                                                <h4 class="font-semibold mb-1">إعداد قاعدة البيانات</h4>
+                                                <p class="text-gray-400 text-sm mb-2">تكوين قاعدة البيانات وإنشاء الجداول المطلوبة</p>
+                                                <div class="flex items-center space-x-2 rtl:space-x-reverse">
+                                                    <span class="px-2 py-1 bg-warning/20 text-warning text-xs rounded-full">متوسطة</span>
+                                                    <span class="px-2 py-1 bg-warning/20 text-warning text-xs rounded-full">معلقة</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <button class="text-gray-400 hover:text-danger transition-colors">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="task-item bg-gray-800/50 rounded-lg p-4 border border-gray-600 hover:border-secondary transition-colors" data-priority="low" data-status="completed">
+                                    <div class="flex items-start justify-between">
+                                        <div class="flex items-start space-x-3 rtl:space-x-reverse flex-1">
+                                            <input type="checkbox" checked class="mt-1 w-4 h-4 text-secondary bg-gray-700 border-gray-600 rounded focus:ring-secondary">
+                                            <div class="flex-1">
+                                                <h4 class="font-semibold mb-1 line-through text-gray-500">إعداد بيئة التطوير</h4>
+                                                <p class="text-gray-400 text-sm mb-2">تثبيت الأدوات والمكتبات المطلوبة للتطوير</p>
+                                                <div class="flex items-center space-x-2 rtl:space-x-reverse">
+                                                    <span class="px-2 py-1 bg-gray-600/20 text-gray-400 text-xs rounded-full">منخفضة</span>
+                                                    <span class="px-2 py-1 bg-success/20 text-success text-xs rounded-full">مكتملة</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <button class="text-gray-400 hover:text-danger transition-colors">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Empty State -->
+                            <div id="empty-state" class="text-center py-12 hidden">
+                                <div class="w-16 h-16 bg-gray-700 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="text-lg font-semibold text-gray-400 mb-2">لا توجد مهام</h3>
+                                <p class="text-gray-500">ابدأ بإضافة مهمة جديدة لتنظيم عملك</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Statistics -->
+                <div class="grid md:grid-cols-3 gap-6 mt-8">
+                    <div class="bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-6 border border-gray-700" data-scroll data-scroll-speed="0.3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h4 class="text-2xl font-bold text-secondary" id="total-tasks">3</h4>
+                                <p class="text-gray-400">إجمالي المهام</p>
+                            </div>
+                            <div class="w-12 h-12 bg-secondary/20 rounded-lg flex items-center justify-center">
+                                <svg class="w-6 h-6 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-6 border border-gray-700" data-scroll data-scroll-speed="0.5">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h4 class="text-2xl font-bold text-success" id="completed-tasks">1</h4>
+                                <p class="text-gray-400">مهام مكتملة</p>
+                            </div>
+                            <div class="w-12 h-12 bg-success/20 rounded-lg flex items-center justify-center">
+                                <svg class="w-6 h-6 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-6 border border-gray-700" data-scroll data-scroll-speed="0.7">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h4 class="text-2xl font-bold text-warning" id="pending-tasks">2</h4>
+                                <p class="text-gray-400">مهام معلقة</p>
+                            </div>
+                            <div class="w-12 h-12 bg-warning/20 rounded-lg flex items-center justify-center">
+                                <svg class="w-6 h-6 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-gray-800" data-scroll-section>
+        <div class="container mx-auto px-6">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-4 rtl:space-x-reverse mb-6">
+                    <div class="w-10 h-10 bg-gradient-to-r from-secondary to-accent rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">T</span>
+                    </div>
+                    <h3 class="text-xl font-bold">TaskFlow Pro</h3>
+                </div>
+                <p class="text-gray-400 mb-6">إدارة المهام بطريقة عصرية ومتطورة</p>
+                <div class="flex items-center justify-center space-x-6 rtl:space-x-reverse">
+                    <a href="#" class="text-gray-400 hover:text-secondary transition-colors">الخصوصية</a>
+                    <a href="#" class="text-gray-400 hover:text-secondary transition-colors">الشروط</a>
+                    <a href="#" class="text-gray-400 hover:text-secondary transition-colors">الدعم</a>
+                </div>
+                <div class="mt-6 pt-6 border-t border-gray-800">
+                    <p class="text-gray-500 text-sm">© 2025 TaskFlow Pro. جميع الحقوق محفوظة.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/three-background.js"></script>
+    <script src="assets/js/animations.js"></script>
+    <script src="assets/js/task-manager.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
+
