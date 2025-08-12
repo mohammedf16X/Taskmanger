@@ -18,6 +18,7 @@ class AnimationController {
         this.initParallaxEffects();
         this.initCursorEffects();
         this.initTextAnimations();
+        this.initBackgroundAnimations();
     }
 
     initPageLoadAnimations() {
@@ -125,13 +126,46 @@ class AnimationController {
 
         // Progress bars animation
         gsap.utils.toArray(".progress-fill").forEach(progress => {
-            const width = progress.getAttribute('data-width') || '0%';
+            const width = progress.getAttribute("data-width") || "0%";
             gsap.from(progress, {
-                width: '0%',
+                width: "0%",
                 duration: 1.5,
                 ease: "power2.out",
                 scrollTrigger: {
                     trigger: progress,
+                    start: "top 80%",
+                    toggleActions: "play none none reverse"
+                }
+            });
+        });
+
+        // Advanced scroll-based animations
+        gsap.utils.toArray(".scroll-effect-element").forEach(element => {
+            gsap.from(element, {
+                opacity: 0,
+                y: 50,
+                rotationX: -90,
+                transformOrigin: "center center",
+                duration: 1.5,
+                ease: "power3.out",
+                scrollTrigger: {
+                    trigger: element,
+                    start: "top 75%",
+                    toggleActions: "play none none reverse"
+                }
+            });
+        });
+
+        // Staggered list animation
+        gsap.utils.toArray(".staggered-list").forEach(list => {
+            gsap.from(list.children, {
+                opacity: 0,
+                x: -50,
+                stagger: 0.1,
+                duration: 0.8,
+                ease: "power2.out",
+                scrollTrigger: {
+                    trigger: list,
                     start: "top 80%",
                     toggleActions: "play none none reverse"
                 }
@@ -146,7 +180,8 @@ class AnimationController {
                 gsap.to(button, {
                     scale: 1.05,
                     duration: 0.3,
-                    ease: "power2.out"
+                    ease: "power2.out",
+                    boxShadow: "0 8px 20px rgba(99, 102, 241, 0.4)"
                 });
             });
 
@@ -154,7 +189,8 @@ class AnimationController {
                 gsap.to(button, {
                     scale: 1,
                     duration: 0.3,
-                    ease: "power2.out"
+                    ease: "power2.out",
+                    boxShadow: "none"
                 });
             });
         });
@@ -166,7 +202,8 @@ class AnimationController {
                     y: -10,
                     scale: 1.02,
                     duration: 0.4,
-                    ease: "power2.out"
+                    ease: "power3.out",
+                    boxShadow: "0 15px 30px rgba(0,0,0,0.3)"
                 });
             });
 
@@ -175,19 +212,21 @@ class AnimationController {
                     y: 0,
                     scale: 1,
                     duration: 0.4,
-                    ease: "power2.out"
+                    ease: "power3.out",
+                    boxShadow: "none"
                 });
             });
         });
 
         // Icon hover animations
-        gsap.utils.toArray(".feature-icon").forEach(icon => {
+        gsap.utils.toArray(".feature-icon, .social-icon").forEach(icon => {
             icon.addEventListener("mouseenter", () => {
                 gsap.to(icon, {
                     rotation: 360,
-                    scale: 1.1,
+                    scale: 1.2,
                     duration: 0.6,
-                    ease: "power2.out"
+                    ease: "back.out(1.7)",
+                    filter: "brightness(1.2)"
                 });
             });
 
@@ -196,7 +235,8 @@ class AnimationController {
                     rotation: 0,
                     scale: 1,
                     duration: 0.6,
-                    ease: "power2.out"
+                    ease: "back.out(1.7)",
+                    filter: "brightness(1)"
                 });
             });
         });
@@ -205,17 +245,13 @@ class AnimationController {
     initTaskAnimations() {
         // Task addition animation
         this.animateTaskAddition = (taskElement) => {
-            gsap.set(taskElement, {
-                scale: 0,
+            gsap.from(taskElement, {
+                scale: 0.8,
                 opacity: 0,
-                y: 50
-            });
-
-            gsap.to(taskElement, {
-                scale: 1,
-                opacity: 1,
-                y: 0,
-                duration: 0.6,
+                y: 50,
+                rotationX: -90,
+                transformOrigin: "center center",
+                duration: 0.8,
                 ease: "back.out(1.7)"
             });
         };
@@ -224,23 +260,23 @@ class AnimationController {
         this.animateTaskCompletion = (taskElement, completed) => {
             if (completed) {
                 gsap.to(taskElement, {
-                    scale: 1.05,
+                    scale: 1.02,
                     duration: 0.2,
                     yoyo: true,
                     repeat: 1,
-                    ease: "power2.inOut"
+                    ease: "power2.inOut",
+                    onComplete: () => {
+                        gsap.to(taskElement.querySelector(".task-title"), {
+                            opacity: 0.6,
+                            duration: 0.3,
+                            ease: "power2.out"
+                        });
+                        // Confetti effect
+                        this.createConfetti(taskElement);
+                    }
                 });
-
-                gsap.to(taskElement.querySelector('.task-title'), {
-                    opacity: 0.6,
-                    duration: 0.3,
-                    ease: "power2.out"
-                });
-
-                // Confetti effect
-                this.createConfetti(taskElement);
             } else {
-                gsap.to(taskElement.querySelector('.task-title'), {
+                gsap.to(taskElement.querySelector(".task-title"), {
                     opacity: 1,
                     duration: 0.3,
                     ease: "power2.out"
@@ -251,11 +287,12 @@ class AnimationController {
         // Task deletion animation
         this.animateTaskDeletion = (taskElement, callback) => {
             gsap.to(taskElement, {
-                x: -100,
+                x: -window.innerWidth,
                 opacity: 0,
-                scale: 0.8,
-                duration: 0.4,
-                ease: "power2.in",
+                scale: 0.5,
+                rotation: 30,
+                duration: 0.7,
+                ease: "power3.in",
                 onComplete: callback
             });
         };
@@ -266,14 +303,21 @@ class AnimationController {
                 opacity: 0,
                 scale: 0.8,
                 duration: 0.3,
-                ease: "power2.in"
+                ease: "power2.in",
+                display: "none"
             });
 
-            gsap.to(visibleTasks, {
+            gsap.fromTo(visibleTasks, {
+                opacity: 0,
+                scale: 0.9,
+                y: 20,
+                display: "block"
+            }, {
                 opacity: 1,
                 scale: 1,
-                duration: 0.4,
-                stagger: 0.1,
+                y: 0,
+                duration: 0.5,
+                stagger: 0.05,
                 ease: "power2.out",
                 delay: 0.2
             });
@@ -375,8 +419,8 @@ class AnimationController {
 
     initCursorEffects() {
         // Custom cursor
-        const cursor = document.createElement('div');
-        cursor.className = 'custom-cursor';
+        const cursor = document.createElement("div");
+        cursor.className = "custom-cursor";
         cursor.style.cssText = `
             position: fixed;
             width: 20px;
@@ -391,7 +435,7 @@ class AnimationController {
         document.body.appendChild(cursor);
 
         // Cursor follow mouse
-        document.addEventListener('mousemove', (e) => {
+        document.addEventListener("mousemove", (e) => {
             gsap.to(cursor, {
                 x: e.clientX - 10,
                 y: e.clientY - 10,
@@ -401,12 +445,13 @@ class AnimationController {
         });
 
         // Cursor hover effects
-        gsap.utils.toArray("button, a, .task-item").forEach(element => {
+        gsap.utils.toArray("button, a, .task-item, input, textarea, select").forEach(element => {
             element.addEventListener("mouseenter", () => {
                 gsap.to(cursor, {
                     scale: 2,
                     duration: 0.3,
-                    ease: "power2.out"
+                    ease: "power2.out",
+                    backgroundColor: "#10b981"
                 });
             });
 
@@ -414,7 +459,8 @@ class AnimationController {
                 gsap.to(cursor, {
                     scale: 1,
                     duration: 0.3,
-                    ease: "power2.out"
+                    ease: "power2.out",
+                    background: "linear-gradient(45deg, #6366f1, #f59e0b)"
                 });
             });
         });
@@ -422,10 +468,10 @@ class AnimationController {
 
     initTextAnimations() {
         // Typewriter effect for hero title
-        const heroTitle = document.querySelector('.hero-title');
+        const heroTitle = document.querySelector(".hero-title");
         if (heroTitle) {
             const text = heroTitle.textContent;
-            heroTitle.textContent = '';
+            heroTitle.textContent = "";
             
             gsap.to(heroTitle, {
                 duration: text.length * 0.05,
@@ -455,10 +501,10 @@ class AnimationController {
 
         // Word by word animation
         gsap.utils.toArray(".word-animation").forEach(element => {
-            const words = element.textContent.split(' ');
-            element.innerHTML = words.map(word => `<span class="word">${word}</span>`).join(' ');
+            const words = element.textContent.split(" ");
+            element.innerHTML = words.map(word => `<span class="word">${word}</span>`).join(" ");
             
-            gsap.from(element.querySelectorAll('.word'), {
+            gsap.from(element.querySelectorAll(".word"), {
                 y: 50,
                 opacity: 0,
                 duration: 0.8,
@@ -471,20 +517,68 @@ class AnimationController {
                 }
             });
         });
+
+        // Character by character animation
+        gsap.utils.toArray(".char-animation").forEach(element => {
+            const chars = element.textContent.split("");
+            element.innerHTML = chars.map(char => `<span class="char">${char}</span>`).join("");
+            
+            gsap.from(element.querySelectorAll(".char"), {
+                opacity: 0,
+                y: -20,
+                rotationZ: "random(-360, 360)",
+                stagger: 0.02,
+                duration: 0.5,
+                ease: "power2.out",
+                scrollTrigger: {
+                    trigger: element,
+                    start: "top 85%",
+                    toggleActions: "play none none reverse"
+                }
+            });
+        });
+    }
+
+    initBackgroundAnimations() {
+        // Example: Animate a background element based on mouse position
+        const bgElement = document.querySelector(".animated-background-element");
+        if (bgElement) {
+            document.addEventListener("mousemove", (e) => {
+                const x = (e.clientX / window.innerWidth - 0.5) * 50; // Adjust sensitivity
+                const y = (e.clientY / window.innerHeight - 0.5) * 50; // Adjust sensitivity
+
+                gsap.to(bgElement, {
+                    x: x,
+                    y: y,
+                    duration: 1,
+                    ease: "power2.out"
+                });
+            });
+        }
+
+        // Example: Pulsating background element
+        gsap.to(".pulsating-element", {
+            scale: 1.1,
+            opacity: 0.8,
+            duration: 2,
+            repeat: -1,
+            yoyo: true,
+            ease: "sine.inOut"
+        });
     }
 
     createConfetti(element) {
-        const colors = ['#6366f1', '#f59e0b', '#10b981', '#ef4444'];
+        const colors = ["#6366f1", "#f59e0b", "#10b981", "#ef4444"];
         const rect = element.getBoundingClientRect();
         
-        for (let i = 0; i < 20; i++) {
-            const confetti = document.createElement('div');
+        for (let i = 0; i < 30; i++) { // Increased confetti count
+            const confetti = document.createElement("div");
             confetti.style.cssText = `
                 position: fixed;
-                width: 8px;
-                height: 8px;
+                width: ${gsap.utils.random(5, 15)}px;
+                height: ${gsap.utils.random(5, 15)}px;
                 background: ${colors[Math.floor(Math.random() * colors.length)]};
-                border-radius: 50%;
+                border-radius: ${gsap.utils.random(0, 50)}%; // Mix of circles and squares
                 pointer-events: none;
                 z-index: 1000;
                 left: ${rect.left + rect.width / 2}px;
@@ -493,11 +587,11 @@ class AnimationController {
             document.body.appendChild(confetti);
             
             gsap.to(confetti, {
-                x: `random(-100, 100)`,
-                y: `random(-100, -200)`,
-                rotation: `random(0, 360)`,
+                x: `random(-200, 200)`,
+                y: `random(-200, -400)`,
+                rotation: `random(0, 720)`,
                 scale: 0,
-                duration: 1,
+                duration: gsap.utils.random(1, 2),
                 ease: "power2.out",
                 onComplete: () => {
                     document.body.removeChild(confetti);
@@ -507,8 +601,8 @@ class AnimationController {
     }
 
     // Notification animation
-    animateNotification(notification, type = 'show') {
-        if (type === 'show') {
+    animateNotification(notification, type = "show") {
+        if (type === "show") {
             gsap.set(notification, {
                 x: 100,
                 opacity: 0,
@@ -535,8 +629,8 @@ class AnimationController {
 
     // Loading animation
     createLoadingAnimation(element) {
-        const loader = document.createElement('div');
-        loader.className = 'loading-spinner';
+        const loader = document.createElement("div");
+        loader.className = "loading-spinner";
         loader.style.cssText = `
             width: 40px;
             height: 40px;
@@ -553,77 +647,12 @@ class AnimationController {
             repeat: -1,
             ease: "none"
         });
-
-        return loader;
-    }
-
-    // Page transition animation
-    pageTransition(callback) {
-        const overlay = document.createElement('div');
-        overlay.style.cssText = `
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(45deg, #6366f1, #f59e0b);
-            z-index: 10000;
-            transform: translateX(-100%);
-        `;
-        document.body.appendChild(overlay);
-
-        gsap.to(overlay, {
-            x: 0,
-            duration: 0.5,
-            ease: "power3.inOut",
-            onComplete: () => {
-                if (callback) callback();
-                gsap.to(overlay, {
-                    x: "100%",
-                    duration: 0.5,
-                    ease: "power3.inOut",
-                    delay: 0.2,
-                    onComplete: () => {
-                        document.body.removeChild(overlay);
-                    }
-                });
-            }
-        });
-    }
-
-    // Scroll to section with animation
-    scrollToSection(targetId) {
-        const target = document.getElementById(targetId);
-        if (target) {
-            gsap.to(window, {
-                scrollTo: target,
-                duration: 1.5,
-                ease: "power3.inOut"
-            });
-        }
-    }
-
-    // Refresh animations
-    refresh() {
-        ScrollTrigger.refresh();
-    }
-
-    // Kill all animations
-    killAll() {
-        gsap.killTweensOf("*");
-        ScrollTrigger.killAll();
     }
 }
 
-// Initialize animations when DOM is loaded
-document.addEventListener('DOMContentLoaded', () => {
+// Initialize AnimationController
+document.addEventListener("DOMContentLoaded", () => {
     window.animationController = new AnimationController();
 });
 
-// Refresh animations on window resize
-window.addEventListener('resize', () => {
-    if (window.animationController) {
-        window.animationController.refresh();
-    }
-});
 

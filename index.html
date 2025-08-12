@@ -3,7 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TaskFlow Pro - إدارة المهام المتطورة</title>
+    <meta name="description" content="D7ME - موقع دحمي الشخصي مع أحدث الهاكات">
+    <meta name="keywords" content="دحمي, هاكات, أندرويد, D7ME, Delta Execute">
+    <meta name="author" content="D7ME">
+    <meta name="robots" content="index, follow">
+    
+    <title>D7ME</title>
+    
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Orbitron:wght@400;700;800;900&display=swap" as="style">
+    <link rel="preload" href="assets/css/style.css" as="style">
+    
+    <!-- DNS Prefetch for External Resources -->
+    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+    <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
+    <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -11,464 +25,601 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Orbitron:wght@400;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <!-- GSAP -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
     
     <!-- Three.js -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     
-    <!-- Locomotive Scroll -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.css">
-    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js"></script>
+    <!-- Anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
     
     <!-- Custom CSS -->
     <link rel="stylesheet" href="assets/css/style.css">
     
+    <!-- Tailwind Configuration -->
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
-                        'inter': ['Inter', 'sans-serif'],
+                        'cairo': ['Cairo', 'sans-serif'],
+                        'orbitron': ['Orbitron', 'monospace'],
                     },
                     colors: {
-                        'primary-dark': '#0F0F23',
-                        'primary-light': '#FFFFFF',
-                        'secondary': '#6366F1',
-                        'accent': '#F59E0B',
-                        'success': '#10B981',
-                        'warning': '#F59E0B',
-                        'danger': '#EF4444',
-                        'gray-custom': '#6B7280',
-                    }
+                        'primary': {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                            950: '#052e16',
+                        },
+                        'danger': {
+                            50: '#fef2f2',
+                            100: '#fee2e2',
+                            200: '#fecaca',
+                            300: '#fca5a5',
+                            400: '#f87171',
+                            500: '#ef4444',
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                            800: '#991b1b',
+                            900: '#7f1d1d',
+                            950: '#450a0a',
+                        },
+                        'cyber': {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                            950: '#082f49',
+                        },
+                    },
+                    animation: {
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'bounce-slow': 'bounce 3s infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                        'wiggle': 'wiggle 1s ease-in-out infinite',
+                        'matrix': 'matrix 20s linear infinite',
+                        'cyber-pulse': 'cyber-pulse 3s ease-in-out infinite',
+                        'neon-flicker': 'neon-flicker 2s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        glow: {
+                            '0%': { boxShadow: '0 0 20px rgba(34, 197, 94, 0.5)' },
+                            '100%': { boxShadow: '0 0 40px rgba(34, 197, 94, 0.8), 0 0 60px rgba(34, 197, 94, 0.4)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(-3deg)' },
+                            '50%': { transform: 'rotate(3deg)' },
+                        },
+                        matrix: {
+                            '0%': { transform: 'translateY(-100%)' },
+                            '100%': { transform: 'translateY(100vh)' },
+                        },
+                        'cyber-pulse': {
+                            '0%, 100%': { 
+                                boxShadow: '0 0 20px rgba(34, 197, 94, 0.5), inset 0 0 20px rgba(34, 197, 94, 0.1)',
+                                borderColor: 'rgba(34, 197, 94, 0.5)'
+                            },
+                            '50%': { 
+                                boxShadow: '0 0 40px rgba(34, 197, 94, 0.8), inset 0 0 40px rgba(34, 197, 94, 0.2)',
+                                borderColor: 'rgba(34, 197, 94, 0.8)'
+                            },
+                        },
+                        'neon-flicker': {
+                            '0%, 100%': { 
+                                textShadow: '0 0 10px rgba(239, 68, 68, 0.8), 0 0 20px rgba(239, 68, 68, 0.6), 0 0 30px rgba(239, 68, 68, 0.4)'
+                            },
+                            '50%': { 
+                                textShadow: '0 0 20px rgba(239, 68, 68, 1), 0 0 30px rgba(239, 68, 68, 0.8), 0 0 40px rgba(239, 68, 68, 0.6)'
+                            },
+                        },
+                    },
                 }
-            }
+            },
+            plugins: [],
         }
     </script>
+    
+    <style>
+        .letter-spacing-wide {
+            letter-spacing: 0.3em;
+        }
+        
+        .text-glow-green {
+            text-shadow: 0 0 10px rgba(34, 197, 94, 0.8), 0 0 20px rgba(34, 197, 94, 0.6), 0 0 30px rgba(34, 197, 94, 0.4);
+        }
+        
+        .text-glow-red {
+            text-shadow: 0 0 10px rgba(239, 68, 68, 0.8), 0 0 20px rgba(239, 68, 68, 0.6), 0 0 30px rgba(239, 68, 68, 0.4);
+        }
+        
+        .cyber-border {
+            border: 2px solid transparent;
+            background: linear-gradient(45deg, rgba(34, 197, 94, 0.1), rgba(14, 165, 233, 0.1)) padding-box,
+                        linear-gradient(45deg, rgba(34, 197, 94, 0.8), rgba(14, 165, 233, 0.8)) border-box;
+        }
+        
+        .matrix-bg {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+        }
+        
+        .hover-scale {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .hover-scale:hover {
+            transform: scale(1.05) translateY(-5px);
+        }
+        
+        .discord-hover:hover {
+            background: linear-gradient(45deg, #5865F2, #7289DA);
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 10px 30px rgba(88, 101, 242, 0.4);
+        }
+        
+        .hack-card {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .hack-card:hover {
+            border-color: rgba(34, 197, 94, 0.8);
+            box-shadow: 0 0 30px rgba(34, 197, 94, 0.3);
+            transform: translateY(-10px);
+        }
+        
+        .download-btn {
+            background: linear-gradient(45deg, #22c55e, #16a34a);
+            transition: all 0.3s ease;
+        }
+        
+        .download-btn:hover {
+            background: linear-gradient(45deg, #16a34a, #15803d);
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(34, 197, 94, 0.4);
+        }
+        
+        .modal-overlay {
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+        }
+        
+        .android-icon {
+            background: linear-gradient(45deg, #a4c639, #7cb342);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(164, 198, 57, 0.3);
+        }
+        
+        .delta-icon {
+            background: linear-gradient(45deg, #6366f1, #8b5cf6);
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
+        }
+
+        .discord-banner-bg {
+            background-image: url('assets/img/discord_azc_banner.webp');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .hover-border-blue {
+            position: relative;
+            display: inline-block;
+        }
+
+        .hover-border-blue::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px; /* Adjust as needed */
+            width: 100%;
+            height: 2px;
+            background-color: transparent; /* Initial state */
+            transition: background-color 0.3s ease;
+        }
+
+        .hover-border-blue:hover::after {
+            background-color: #0ea5e9; /* Dark blue */
+        }
+
+        .hover-border-red {
+            position: relative;
+            display: inline-block;
+        }
+
+        .hover-border-red::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px; /* Adjust as needed */
+            width: 100%;
+            height: 2px;
+            background-color: transparent; /* Initial state */
+            transition: background-color 0.3s ease;
+        }
+
+        .hover-border-red:hover::after {
+            background-color: #ef4444; /* Red */
+        }
+
+        .hover-border-green {
+            position: relative;
+            display: inline-block;
+        }
+
+        .hover-border-green::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px; /* Adjust as needed */
+            width: 100%;
+            height: 2px;
+            background-color: transparent; /* Initial state */
+            transition: background-color 0.3s ease;
+        }
+
+        .hover-border-green:hover::after {
+            background-color: #22c55e; /* Green */
+        }
+
+    </style>
 </head>
-<body class="font-inter bg-primary-dark text-primary-light overflow-x-hidden" data-scroll-container>
+
+<body class="font-cairo discord-banner-bg text-white overflow-x-hidden antialiased" data-scroll-container>
+    
+    <!-- Matrix Rain Effect -->
+    <div id="matrix-rain" class="fixed inset-0 z-0 pointer-events-none opacity-20"></div>
+    
+    <!-- Three.js Background -->
+    <div id="three-background" class="fixed inset-0 z-0 pointer-events-none"></div>
     
     <!-- Navigation -->
-    <nav class="fixed top-0 left-0 right-0 z-50 bg-primary-dark/80 backdrop-blur-md border-b border-gray-800">
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-md border-b border-green-500/30" role="navigation">
         <div class="container mx-auto px-6 py-4">
             <div class="flex items-center justify-between">
+                <!-- Logo -->
                 <div class="flex items-center space-x-4 rtl:space-x-reverse">
-                    <div class="w-10 h-10 bg-gradient-to-r from-secondary to-accent rounded-lg flex items-center justify-center">
-                        <span class="text-white font-bold text-lg">T</span>
+                    <div class="w-12 h-12 bg-gradient-to-r from-green-600 to-green-400 rounded-lg flex items-center justify-center shadow-lg animate-glow">
+                        <span class="text-white text-2xl font-bold font-orbitron">D</span>
                     </div>
-                    <h1 class="text-xl font-bold">TaskFlow Pro</h1>
+                    <h1 class="text-3xl font-bold font-orbitron text-green-400 transition-all duration-300 cursor-pointer hover-scale letter-spacing-wide hover-border-green">
+                        D7ME
+                    </h1>
                 </div>
                 
-                <div class="hidden md:flex items-center space-x-6 rtl:space-x-reverse">
-                    <a href="#home" class="hover:text-secondary transition-colors">الرئيسية</a>
-                    <a href="#features" class="hover:text-secondary transition-colors">المميزات</a>
-                    <a href="#dashboard" class="hover:text-secondary transition-colors">لوحة التحكم</a>
-                    <button class="bg-gradient-to-r from-secondary to-accent px-6 py-2 rounded-lg hover:opacity-90 transition-opacity">
-                        ابدأ الآن
-                    </button>
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8 rtl:space-x-reverse">
+                    <a href="#home" class="text-white hover:text-green-400 transition-all duration-300 font-medium hover-scale text-lg relative group hover-border-blue">
+                        الرئيسية
+                    </a>
+                    <a href="#hacks" class="text-white hover:text-green-400 transition-all duration-300 font-medium hover-scale text-lg relative group hover-border-blue">
+                        الهاكات
+                    </a>
                 </div>
                 
                 <!-- Mobile Menu Button -->
-                <button class="md:hidden p-2" id="mobile-menu-btn">
-                    <div class="w-6 h-6 flex flex-col justify-center items-center">
-                        <span class="w-full h-0.5 bg-white mb-1 transition-all"></span>
-                        <span class="w-full h-0.5 bg-white mb-1 transition-all"></span>
-                        <span class="w-full h-0.5 bg-white transition-all"></span>
-                    </div>
+                <button class="md:hidden p-2 hover:bg-green-500/20 rounded-lg transition-colors duration-300" id="mobile-menu-btn">
+                    <i class="fas fa-bars text-green-400 text-xl"></i>
                 </button>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden" data-scroll-section>
-        <!-- Three.js Background -->
-        <div id="three-background" class="absolute inset-0 z-0"></div>
-        
-        <!-- Hero Content -->
-        <div class="container mx-auto px-6 relative z-10">
-            <div class="grid lg:grid-cols-2 gap-12 items-center">
-                <!-- Text Content -->
-                <div class="text-center lg:text-right" data-scroll data-scroll-speed="2">
-                    <h1 class="text-5xl lg:text-7xl font-bold mb-6 leading-tight">
-                        <span class="bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">
-                            TaskFlow Pro
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed top-0 right-0 h-full w-64 bg-black/95 backdrop-blur-md z-50 transform translate-x-full transition-transform duration-300 ease-in-out md:hidden border-l border-green-500/30">
+        <div class="flex justify-between items-center p-4 border-b border-green-500/30">
+            <h2 class="text-lg font-semibold text-green-400">القائمة</h2>
+            <button class="text-green-400 text-2xl hover:text-green-300 transition-colors duration-300" id="close-mobile-menu-btn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="flex flex-col items-center space-y-6 py-8">
+            <a href="#home" class="text-white text-lg hover:text-green-400 transition-colors duration-300">الرئيسية</a>
+            <a href="#hacks" class="text-white text-lg hover:text-green-400 transition-colors duration-300">الهاكات</a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden">
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="text-center animate__animated animate__fadeInUp">
+                    <!-- Main Title -->
+                    <h1 class="text-8xl lg:text-9xl font-bold font-orbitron mb-8 leading-tight">
+                        <span class="text-green-400 transition-all duration-300 cursor-pointer hover-scale letter-spacing-wide hover-border-green">
+                            D7ME
                         </span>
                     </h1>
-                    <p class="text-xl lg:text-2xl text-gray-300 mb-8 leading-relaxed">
-                        أدر مهامك بكفاءة مع تجربة بصرية مذهلة وتقنيات متطورة
-                    </p>
-                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                        <button class="bg-gradient-to-r from-secondary to-accent px-8 py-4 rounded-lg text-lg font-semibold hover:scale-105 transition-transform">
-                            ابدأ الآن
-                        </button>
-                        <button class="border border-gray-600 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-gray-800 transition-colors">
-                            شاهد العرض التوضيحي
-                        </button>
-                    </div>
-                </div>
-                
-                <!-- Hero Visual -->
-                <div class="relative" data-scroll data-scroll-speed="1">
-                    <div class="bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700">
-                        <!-- Quick Add Task -->
-                        <div class="mb-6">
-                            <h3 class="text-lg font-semibold mb-4">إضافة مهمة جديدة</h3>
-                            <div class="space-y-3">
-                                <input type="text" placeholder="عنوان المهمة" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 focus:border-secondary outline-none transition-colors">
-                                <textarea placeholder="وصف المهمة" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 h-20 resize-none focus:border-secondary outline-none transition-colors"></textarea>
-                                <button class="w-full bg-gradient-to-r from-secondary to-accent py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity">
-                                    إضافة المهمة
-                                </button>
-                            </div>
-                        </div>
-                        
-                        <!-- Sample Tasks -->
-                        <div>
-                            <h3 class="text-lg font-semibold mb-4">المهام الحالية</h3>
-                            <div class="space-y-3">
-                                <div class="flex items-center justify-between bg-gray-800/50 rounded-lg p-3 border border-gray-600">
-                                    <div class="flex items-center space-x-3 rtl:space-x-reverse">
-                                        <div class="w-4 h-4 rounded-full bg-success"></div>
-                                        <span>تصميم الواجهة الرئيسية</span>
-                                    </div>
-                                    <span class="text-sm text-gray-400">مكتملة</span>
-                                </div>
-                                <div class="flex items-center justify-between bg-gray-800/50 rounded-lg p-3 border border-gray-600">
-                                    <div class="flex items-center space-x-3 rtl:space-x-reverse">
-                                        <div class="w-4 h-4 rounded-full bg-warning"></div>
-                                        <span>تطوير النظام الخلفي</span>
-                                    </div>
-                                    <span class="text-sm text-gray-400">قيد التنفيذ</span>
-                                </div>
-                                <div class="flex items-center justify-between bg-gray-800/50 rounded-lg p-3 border border-gray-600">
-                                    <div class="flex items-center space-x-3 rtl:space-x-reverse">
-                                        <div class="w-4 h-4 rounded-full bg-gray-500"></div>
-                                        <span>اختبار التطبيق</span>
-                                    </div>
-                                    <span class="text-sm text-gray-400">معلقة</span>
-                                </div>
-                            </div>
-                        </div>
+                    
+                    <!-- Support Message -->
+                    <div class="max-w-xl mx-auto p-4 bg-red-500/20 border border-red-500/50 rounded-lg">
+                        <p class="text-red-300 text-center">
+                            <i class="fas fa-exclamation-triangle ml-2"></i>
+                            إذا كانت لديك مشاكل في الموقع وتريد الإبلاغ عنها، افتح تذكرة في الديسكورد للشكاوى.
+                        </p>
                     </div>
                 </div>
             </div>
-        </div>
-        
-        <!-- Floating Elements -->
-        <div class="absolute top-20 left-10 w-20 h-20 bg-gradient-to-r from-secondary to-accent rounded-full opacity-20 animate-pulse"></div>
-        <div class="absolute bottom-20 right-10 w-16 h-16 bg-gradient-to-r from-accent to-secondary rounded-full opacity-20 animate-pulse"></div>
-    </section>
+        </section>
 
-    <!-- Features Section -->
-    <section id="features" class="py-20 relative" data-scroll-section>
-        <div class="container mx-auto px-6">
-            <div class="text-center mb-16" data-scroll data-scroll-speed="1">
-                <h2 class="text-4xl lg:text-5xl font-bold mb-6">
-                    <span class="bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">
-                        مميزات متطورة
-                    </span>
-                </h2>
-                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
-                    اكتشف مجموعة من المميزات المتطورة التي تجعل إدارة مهامك أكثر سهولة وفعالية
-                </p>
+        <!-- Hacks Section (Hidden by default, shown via menu) -->
+        <section id="hacks" class="py-20 relative hidden">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-5xl font-bold font-orbitron text-green-400">
+                        الهاكات
+                    </h2>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Android Hacks Card -->
+                    <div class="hack-card rounded-2xl p-8 hover-scale cursor-pointer" id="android-hacks-card">
+                        <div class="android-icon w-20 h-20 mx-auto mb-6 flex items-center justify-center">
+                            <i class="fab fa-android text-white text-4xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-center text-green-400 mb-4">هاكات الأندرويد</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Android Hacks Modal -->
+    <div id="android-modal" class="fixed inset-0 modal-overlay z-50 flex items-center justify-center hidden">
+        <div class="bg-black/90 backdrop-blur-md rounded-2xl p-8 max-w-4xl w-full mx-4 border border-green-500/50 animate__animated animate__zoomIn">
+            <div class="flex justify-between items-center mb-8">
+                <h3 class="text-3xl font-bold text-green-400">هاكات الأندرويد</h3>
+                <button id="close-android-modal" class="text-red-400 hover:text-red-300 text-3xl transition-colors duration-300">
+                    <i class="fas fa-times"></i>
+                </button>
             </div>
             
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Feature 1 -->
-                <div class="bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700 hover:border-secondary transition-colors" data-scroll data-scroll-speed="0.5">
-                    <div class="w-16 h-16 bg-gradient-to-r from-secondary to-accent rounded-lg flex items-center justify-center mb-6">
-                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Delta Execute Card -->
+                <div class="hack-card rounded-xl p-6 relative group">
+                    <div class="delta-icon w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+                        <!-- Delta Execute SVG Icon -->
+                        <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M50 10L80 80H20L50 10Z" fill="url(#deltaGradient)" stroke="#ffffff" stroke-width="2"/>
+                            <circle cx="50" cy="45" r="8" fill="#ffffff"/>
+                            <path d="M42 60L58 60" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+                            <defs>
+                                <linearGradient id="deltaGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#6366f1"/>
+                                    <stop offset="100%" style="stop-color:#8b5cf6"/>
+                                </linearGradient>
+                            </defs>
                         </svg>
                     </div>
-                    <h3 class="text-xl font-semibold mb-4">إدارة ذكية للمهام</h3>
-                    <p class="text-gray-300">نظام متطور لتنظيم وتتبع المهام مع إمكانيات الفلترة والترتيب المتقدمة</p>
-                </div>
-                
-                <!-- Feature 2 -->
-                <div class="bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700 hover:border-secondary transition-colors" data-scroll data-scroll-speed="0.7">
-                    <div class="w-16 h-16 bg-gradient-to-r from-secondary to-accent rounded-lg flex items-center justify-center mb-6">
-                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4V2a1 1 0 011-1h8a1 1 0 011 1v2m-9 0h10m-10 0a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V6a2 2 0 00-2-2"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-4">تجربة بصرية مذهلة</h3>
-                    <p class="text-gray-300">واجهة مستخدم حديثة مع تأثيرات ثلاثية الأبعاد ورسوم متحركة سلسة</p>
-                </div>
-                
-                <!-- Feature 3 -->
-                <div class="bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700 hover:border-secondary transition-colors" data-scroll data-scroll-speed="0.9">
-                    <div class="w-16 h-16 bg-gradient-to-r from-secondary to-accent rounded-lg flex items-center justify-center mb-6">
-                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 00-2 2h2a2 2 0 002-2V5a2 2 0 00-2-2H9a2 2 0 00-2 2v14a2 2 0 002 2h2z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-4">إحصائيات متقدمة</h3>
-                    <p class="text-gray-300">تتبع تقدمك مع رسوم بيانية تفاعلية وتقارير مفصلة عن الإنتاجية</p>
-                </div>
-                
-                <!-- Feature 4 -->
-                <div class="bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700 hover:border-secondary transition-colors" data-scroll data-scroll-speed="0.5">
-                    <div class="w-16 h-16 bg-gradient-to-r from-secondary to-accent rounded-lg flex items-center justify-center mb-6">
-                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-4">متوافق مع جميع الأجهزة</h3>
-                    <p class="text-gray-300">تصميم متجاوب يعمل بسلاسة على الهواتف والأجهزة اللوحية وأجهزة الكمبيوتر</p>
-                </div>
-                
-                <!-- Feature 5 -->
-                <div class="bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700 hover:border-secondary transition-colors" data-scroll data-scroll-speed="0.7">
-                    <div class="w-16 h-16 bg-gradient-to-r from-secondary to-accent rounded-lg flex items-center justify-center mb-6">
-                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-4">أداء فائق السرعة</h3>
-                    <p class="text-gray-300">تحميل سريع وأداء محسّن مع تقنيات الويب الحديثة</p>
-                </div>
-                
-                <!-- Feature 6 -->
-                <div class="bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700 hover:border-secondary transition-colors" data-scroll data-scroll-speed="0.9">
-                    <div class="w-16 h-16 bg-gradient-to-r from-secondary to-accent rounded-lg flex items-center justify-center mb-6">
-                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-4">أمان وخصوصية</h3>
-                    <p class="text-gray-300">حماية بياناتك مع تشفير متقدم وتخزين آمن محليًا</p>
+                    <h4 class="text-xl font-bold text-center text-white mb-2">Delta Execute</h4>
+                    <p class="text-gray-400 text-center text-sm mb-4"></p>
+                    
+                    <!-- Download Button -->
+                    <button class="download-btn absolute bottom-4 right-4 w-10 h-10 rounded-lg flex items-center justify-center text-white hover:scale-110 transition-all duration-300">
+                        <i class="fas fa-download text-lg"></i>
+                    </button>
                 </div>
             </div>
         </div>
-    </section>
-
-    <!-- Dashboard Section -->
-    <section id="dashboard" class="py-20 relative" data-scroll-section>
-        <div class="container mx-auto px-6">
-            <div class="text-center mb-16" data-scroll data-scroll-speed="1">
-                <h2 class="text-4xl lg:text-5xl font-bold mb-6">
-                    <span class="bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">
-                        لوحة التحكم
-                    </span>
-                </h2>
-                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
-                    إدارة شاملة لجميع مهامك في مكان واحد مع واجهة سهلة الاستخدام
-                </p>
-            </div>
-            
-            <!-- Task Manager Interface -->
-            <div class="max-w-6xl mx-auto">
-                <div class="grid lg:grid-cols-3 gap-8">
-                    <!-- Add Task Panel -->
-                    <div class="lg:col-span-1">
-                        <div class="bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-6 border border-gray-700" data-scroll data-scroll-speed="0.5">
-                            <h3 class="text-xl font-semibold mb-6">إضافة مهمة جديدة</h3>
-                            <form id="task-form" class="space-y-4">
-                                <div>
-                                    <label class="block text-sm font-medium mb-2">عنوان المهمة</label>
-                                    <input type="text" id="task-title" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 focus:border-secondary outline-none transition-colors" placeholder="أدخل عنوان المهمة">
-                                </div>
-                                <div>
-                                    <label class="block text-sm font-medium mb-2">الوصف</label>
-                                    <textarea id="task-description" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 h-24 resize-none focus:border-secondary outline-none transition-colors" placeholder="أدخل وصف المهمة"></textarea>
-                                </div>
-                                <div>
-                                    <label class="block text-sm font-medium mb-2">الأولوية</label>
-                                    <select id="task-priority" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 focus:border-secondary outline-none transition-colors">
-                                        <option value="low">منخفضة</option>
-                                        <option value="medium" selected>متوسطة</option>
-                                        <option value="high">عالية</option>
-                                    </select>
-                                </div>
-                                <button type="submit" class="w-full bg-gradient-to-r from-secondary to-accent py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity">
-                                    إضافة المهمة
-                                </button>
-                            </form>
-                        </div>
-                    </div>
-                    
-                    <!-- Tasks List -->
-                    <div class="lg:col-span-2">
-                        <div class="bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-6 border border-gray-700" data-scroll data-scroll-speed="0.7">
-                            <div class="flex items-center justify-between mb-6">
-                                <h3 class="text-xl font-semibold">قائمة المهام</h3>
-                                <div class="flex items-center space-x-4 rtl:space-x-reverse">
-                                    <select id="filter-priority" class="bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-sm focus:border-secondary outline-none transition-colors">
-                                        <option value="all">جميع الأولويات</option>
-                                        <option value="high">عالية</option>
-                                        <option value="medium">متوسطة</option>
-                                        <option value="low">منخفضة</option>
-                                    </select>
-                                    <select id="filter-status" class="bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-sm focus:border-secondary outline-none transition-colors">
-                                        <option value="all">جميع الحالات</option>
-                                        <option value="pending">معلقة</option>
-                                        <option value="completed">مكتملة</option>
-                                    </select>
-                                </div>
-                            </div>
-                            
-                            <!-- Tasks Container -->
-                            <div id="tasks-container" class="space-y-4">
-                                <!-- Sample Tasks -->
-                                <div class="task-item bg-gray-800/50 rounded-lg p-4 border border-gray-600 hover:border-secondary transition-colors" data-priority="high" data-status="pending">
-                                    <div class="flex items-start justify-between">
-                                        <div class="flex items-start space-x-3 rtl:space-x-reverse flex-1">
-                                            <input type="checkbox" class="mt-1 w-4 h-4 text-secondary bg-gray-700 border-gray-600 rounded focus:ring-secondary">
-                                            <div class="flex-1">
-                                                <h4 class="font-semibold mb-1">تطوير واجهة المستخدم الرئيسية</h4>
-                                                <p class="text-gray-400 text-sm mb-2">إنشاء تصميم متجاوب وحديث للواجهة الرئيسية للتطبيق</p>
-                                                <div class="flex items-center space-x-2 rtl:space-x-reverse">
-                                                    <span class="px-2 py-1 bg-danger/20 text-danger text-xs rounded-full">عالية</span>
-                                                    <span class="px-2 py-1 bg-warning/20 text-warning text-xs rounded-full">معلقة</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <button class="text-gray-400 hover:text-danger transition-colors">
-                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-                                            </svg>
-                                        </button>
-                                    </div>
-                                </div>
-                                
-                                <div class="task-item bg-gray-800/50 rounded-lg p-4 border border-gray-600 hover:border-secondary transition-colors" data-priority="medium" data-status="pending">
-                                    <div class="flex items-start justify-between">
-                                        <div class="flex items-start space-x-3 rtl:space-x-reverse flex-1">
-                                            <input type="checkbox" class="mt-1 w-4 h-4 text-secondary bg-gray-700 border-gray-600 rounded focus:ring-secondary">
-                                            <div class="flex-1">
-                                                <h4 class="font-semibold mb-1">إعداد قاعدة البيانات</h4>
-                                                <p class="text-gray-400 text-sm mb-2">تكوين قاعدة البيانات وإنشاء الجداول المطلوبة</p>
-                                                <div class="flex items-center space-x-2 rtl:space-x-reverse">
-                                                    <span class="px-2 py-1 bg-warning/20 text-warning text-xs rounded-full">متوسطة</span>
-                                                    <span class="px-2 py-1 bg-warning/20 text-warning text-xs rounded-full">معلقة</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <button class="text-gray-400 hover:text-danger transition-colors">
-                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-                                            </svg>
-                                        </button>
-                                    </div>
-                                </div>
-                                
-                                <div class="task-item bg-gray-800/50 rounded-lg p-4 border border-gray-600 hover:border-secondary transition-colors" data-priority="low" data-status="completed">
-                                    <div class="flex items-start justify-between">
-                                        <div class="flex items-start space-x-3 rtl:space-x-reverse flex-1">
-                                            <input type="checkbox" checked class="mt-1 w-4 h-4 text-secondary bg-gray-700 border-gray-600 rounded focus:ring-secondary">
-                                            <div class="flex-1">
-                                                <h4 class="font-semibold mb-1 line-through text-gray-500">إعداد بيئة التطوير</h4>
-                                                <p class="text-gray-400 text-sm mb-2">تثبيت الأدوات والمكتبات المطلوبة للتطوير</p>
-                                                <div class="flex items-center space-x-2 rtl:space-x-reverse">
-                                                    <span class="px-2 py-1 bg-gray-600/20 text-gray-400 text-xs rounded-full">منخفضة</span>
-                                                    <span class="px-2 py-1 bg-success/20 text-success text-xs rounded-full">مكتملة</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <button class="text-gray-400 hover:text-danger transition-colors">
-                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-                                            </svg>
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <!-- Empty State -->
-                            <div id="empty-state" class="text-center py-12 hidden">
-                                <div class="w-16 h-16 bg-gray-700 rounded-full flex items-center justify-center mx-auto mb-4">
-                                    <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
-                                    </svg>
-                                </div>
-                                <h3 class="text-lg font-semibold text-gray-400 mb-2">لا توجد مهام</h3>
-                                <p class="text-gray-500">ابدأ بإضافة مهمة جديدة لتنظيم عملك</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Statistics -->
-                <div class="grid md:grid-cols-3 gap-6 mt-8">
-                    <div class="bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-6 border border-gray-700" data-scroll data-scroll-speed="0.3">
-                        <div class="flex items-center justify-between">
-                            <div>
-                                <h4 class="text-2xl font-bold text-secondary" id="total-tasks">3</h4>
-                                <p class="text-gray-400">إجمالي المهام</p>
-                            </div>
-                            <div class="w-12 h-12 bg-secondary/20 rounded-lg flex items-center justify-center">
-                                <svg class="w-6 h-6 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
-                                </svg>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-6 border border-gray-700" data-scroll data-scroll-speed="0.5">
-                        <div class="flex items-center justify-between">
-                            <div>
-                                <h4 class="text-2xl font-bold text-success" id="completed-tasks">1</h4>
-                                <p class="text-gray-400">مهام مكتملة</p>
-                            </div>
-                            <div class="w-12 h-12 bg-success/20 rounded-lg flex items-center justify-center">
-                                <svg class="w-6 h-6 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-6 border border-gray-700" data-scroll data-scroll-speed="0.7">
-                        <div class="flex items-center justify-between">
-                            <div>
-                                <h4 class="text-2xl font-bold text-warning" id="pending-tasks">2</h4>
-                                <p class="text-gray-400">مهام معلقة</p>
-                            </div>
-                            <div class="w-12 h-12 bg-warning/20 rounded-lg flex items-center justify-center">
-                                <svg class="w-6 h-6 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                </svg>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    </div>
 
     <!-- Footer -->
-    <footer class="py-12 border-t border-gray-800" data-scroll-section>
-        <div class="container mx-auto px-6">
-            <div class="text-center">
-                <div class="flex items-center justify-center space-x-4 rtl:space-x-reverse mb-6">
-                    <div class="w-10 h-10 bg-gradient-to-r from-secondary to-accent rounded-lg flex items-center justify-center">
-                        <span class="text-white font-bold text-lg">T</span>
+    <footer class="py-12 bg-black/80 border-t border-green-500/30 relative">
+        <div class="container mx-auto px-6 text-center">
+            <div class="mb-6">
+                <div class="flex items-center justify-center space-x-4 rtl:space-x-reverse mb-4">
+                    <div class="w-8 h-8 bg-gradient-to-r from-green-600 to-green-400 rounded-lg flex items-center justify-center shadow-lg animate-glow">
+                        <span class="text-white text-sm font-bold font-orbitron">D</span>
                     </div>
-                    <h3 class="text-xl font-bold">TaskFlow Pro</h3>
+                    <h3 class="text-xl font-bold font-orbitron text-green-400">
+                        D7ME
+                    </h3>
                 </div>
-                <p class="text-gray-400 mb-6">إدارة المهام بطريقة عصرية ومتطورة</p>
-                <div class="flex items-center justify-center space-x-6 rtl:space-x-reverse">
-                    <a href="#" class="text-gray-400 hover:text-secondary transition-colors">الخصوصية</a>
-                    <a href="#" class="text-gray-400 hover:text-secondary transition-colors">الشروط</a>
-                    <a href="#" class="text-gray-400 hover:text-secondary transition-colors">الدعم</a>
-                </div>
-                <div class="mt-6 pt-6 border-t border-gray-800">
-                    <p class="text-gray-500 text-sm">© 2025 TaskFlow Pro. جميع الحقوق محفوظة.</p>
-                </div>
+                <p class="text-gray-500 max-w-md mx-auto">
+                    معلومات دحمي
+                </p>
+            </div>
+            
+            <!-- Discord Link -->
+            <div class="flex justify-center mb-6">
+                <a href="https://discord.gg/azc" target="_blank" class="discord-hover bg-indigo-600 hover:bg-indigo-700 p-4 rounded-full transition-all duration-300 transform hover:scale-110">
+                    <i class="fab fa-discord text-white text-2xl"></i>
+                </a>
+            </div>
+            
+            <div class="border-t border-green-500/30 pt-6">
+                <p class="text-gray-400 text-sm">
+                    &copy; 2025 تم حفظ جميع الحقوق لـ 
+                    <span class="text-green-400 font-bold">دحمي</span>
+                </p>
             </div>
         </div>
     </footer>
 
-    <!-- Scripts -->
-    <script src="assets/js/three-background.js"></script>
-    <script src="assets/js/animations.js"></script>
-    <script src="assets/js/task-manager.js"></script>
+    <!-- Custom JS -->
     <script src="assets/js/main.js"></script>
+    <script src="assets/js/animations.js"></script>
+    <script src="assets/js/three-background.js"></script>
+    
+    <!-- Custom Scripts -->
+    <script>
+        // Matrix Rain Effect
+        function createMatrixRain() {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            const container = document.getElementById('matrix-rain');
+            
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            container.appendChild(canvas);
+            
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()';
+            const charArray = chars.split('');
+            const fontSize = 14;
+            const columns = canvas.width / fontSize;
+            const drops = [];
+            
+            for (let i = 0; i < columns; i++) {
+                drops[i] = 1;
+            }
+            
+            function draw() {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                ctx.fillStyle = '#22c55e';
+                ctx.font = fontSize + 'px monospace';
+                
+                for (let i = 0; i < drops.length; i++) {
+                    const text = charArray[Math.floor(Math.random() * charArray.length)];
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                    
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+            }
+            
+            setInterval(draw, 35);
+        }
+        
+        // Initialize Matrix Rain
+        createMatrixRain();
+        
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMobileMenuBtn = document.getElementById('close-mobile-menu-btn');
+        
+        mobileMenuBtn?.addEventListener('click', () => {
+            mobileMenu.classList.remove('translate-x-full');
+        });
+        
+        closeMobileMenuBtn?.addEventListener('click', () => {
+            mobileMenu.classList.add('translate-x-full');
+        });
+        
+        // Android Hacks Modal
+        const androidCard = document.getElementById('android-hacks-card');
+        const androidModal = document.getElementById('android-modal');
+        const closeAndroidModal = document.getElementById('close-android-modal');
+        
+        androidCard?.addEventListener('click', () => {
+            androidModal.classList.remove('hidden');
+        });
+        
+        closeAndroidModal?.addEventListener('click', () => {
+            androidModal.classList.add('hidden');
+        });
+        
+        // Close modal when clicking outside
+        androidModal?.addEventListener('click', (e) => {
+            if (e.target === androidModal) {
+                androidModal.classList.add('hidden');
+            }
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate__animated', 'animate__fadeInUp');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all hack cards
+        document.querySelectorAll('.hack-card').forEach(card => {
+            observer.observe(card);
+        });
+        
+        // Add hover effects with GSAP
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Animate title on load
+        gsap.from("h1 span", {
+            duration: 2,
+            scale: 0.5,
+            opacity: 0,
+            ease: "elastic.out(1, 0.3)",
+            delay: 0.5
+        });
+        
+        // Parallax effect for floating elements
+        gsap.to(".animate-float", {
+            y: -30,
+            duration: 2,
+            ease: "power2.inOut",
+            yoyo: true,
+            repeat: -1,
+            stagger: 0.5
+        });
+        
+        // Resize handler for matrix rain
+        window.addEventListener('resize', () => {
+            const canvas = document.querySelector('#matrix-rain canvas');
+            if (canvas) {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+        });
+    </script>
 </body>
 </html>
 

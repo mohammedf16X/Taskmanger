@@ -396,7 +396,40 @@ class TaskManager {
 
     loadTasks() {
         const saved = localStorage.getItem('taskflow_tasks');
-        return saved ? JSON.parse(saved) : [];
+        const tasks = saved ? JSON.parse(saved) : [];
+        if (tasks.length === 0) {
+            // Add some default tasks if no tasks are found
+            return [
+                {
+                    id: 1,
+                    title: 'تصميم الواجهة الرئيسية',
+                    description: 'الانتهاء من تصميم الواجهة الرئيسية للموقع وتضمين جميع العناصر الأساسية.',
+                    priority: 'high',
+                    status: 'pending',
+                    createdAt: new Date().toISOString(),
+                    completedAt: null
+                },
+                {
+                    id: 2,
+                    title: 'تطوير النظام الخلفي',
+                    description: 'بناء واجهات برمجة التطبيقات (APIs) اللازمة لإدارة المهام وتخزين البيانات.',
+                    priority: 'medium',
+                    status: 'pending',
+                    createdAt: new Date().toISOString(),
+                    completedAt: null
+                },
+                {
+                    id: 3,
+                    title: 'اختبار التطبيق',
+                    description: 'إجراء اختبارات شاملة لجميع وظائف التطبيق والتأكد من خلوه من الأخطاء.',
+                    priority: 'low',
+                    status: 'completed',
+                    createdAt: new Date().toISOString(),
+                    completedAt: new Date().toISOString()
+                }
+            ];
+        }
+        return tasks;
     }
 
     getNextTaskId() {
